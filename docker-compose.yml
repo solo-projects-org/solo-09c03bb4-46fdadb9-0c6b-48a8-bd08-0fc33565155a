@@ -1,0 +1,21 @@
+services:
+  stats-api:
+    build: .
+    image: tourism-stats-api:latest
+    container_name: tourism-stats-api
+    ports:
+      - "8000:8000"
+    environment:
+      STATS_DB_PATH: /data/stats.db
+    volumes:
+      - stats-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  stats-data:

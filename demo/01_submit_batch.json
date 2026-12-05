@@ -1,0 +1,8 @@
+{
+  "order_no": "ORD-2026-001",
+  "entries": [
+    {"passenger_code": "T-A1B2", "city": "北京", "check_in": "2026-03-01", "check_out": "2026-03-05"},
+    {"passenger_code": "T-C3D4", "city": "北京", "check_in": "2026-03-02", "check_out": "2026-03-04"},
+    {"passenger_code": "T-C3D4", "city": "天津", "check_in": "2026-03-04", "check_out": "2026-03-07"}
+  ]
+}
