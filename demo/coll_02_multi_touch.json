@@ -1,0 +1,7 @@
+{
+  "order_no": "COL-2026-C2",
+  "entries": [
+    {"passenger_code": "P-COL-B", "city": "北京", "check_in": "2026-03-02", "check_out": "2026-03-04"},
+    {"passenger_code": "P-COL-B", "city": "天津", "check_in": "2026-03-04", "check_out": "2026-03-07"}
+  ]
+}

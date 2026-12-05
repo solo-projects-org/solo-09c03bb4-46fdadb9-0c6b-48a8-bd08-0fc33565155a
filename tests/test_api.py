@@ -37,6 +37,8 @@ def trips(passenger):
 def clean_db():
     conn = get_conn()
     with db.transaction(conn):
+        conn.execute("DELETE FROM collection_cutoff_history")
+        conn.execute("DELETE FROM collection_cutoff")
         conn.execute("DELETE FROM passenger_monthly_stats")
         conn.execute("DELETE FROM passenger_trips")
         conn.execute("DELETE FROM order_entries")

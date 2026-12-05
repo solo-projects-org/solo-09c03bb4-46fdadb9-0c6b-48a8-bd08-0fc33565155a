@@ -71,6 +71,72 @@ class WithdrawIn(BaseModel):
         return v
 
 
+class CutoffRegisterIn(BaseModel):
+    """统计员登记/向后确认全域住宿报送收齐日(日期含当天)。"""
+
+    cutoff_date: _dt.date = Field(..., description="收齐日(含当天), ISO 日期")
+
+
+class CutoffOut(BaseModel):
+    cutoff_date: _dt.date | None = Field(
+        None, description="当前全域收齐日; 尚未登记时为 null"
+    )
+    version: int = Field(0, description="收齐日登记/变更版本号")
+    registered_at: str | None = None
+    updated_at: str | None = None
+
+
+class CutoffHistoryOut(BaseModel):
+    id: int
+    cutoff_date: _dt.date
+    action: str
+    reason: str
+    order_no: str | None = None
+    changed_night: _dt.date | None = None
+    created_at: str
+
+
+class CutoffChangeOut(BaseModel):
+    """一次住宿单写入触发的收齐日自动回退(与住宿单同事务生效)。"""
+
+    order_no: str
+    previous_cutoff_date: _dt.date
+    cutoff_date: _dt.date
+    changed_night: _dt.date
+    version: int
+
+
+class CollectionCityStatOut(BaseModel):
+    city: str
+    confirmed_single_nights: int = Field(
+        ..., description="已定单城人夜: 仅一城且较早结束的单城程"
+    )
+    confirmed_multi_nights: int = Field(
+        ..., description="已定多城人夜: 涉及两城及以上的旅程"
+    )
+    pending_nights: int = Field(
+        ..., description="待定人夜: 仅一城且连续到收齐日的旅程"
+    )
+    total_nights: int
+
+
+class CollectionTotalsOut(BaseModel):
+    confirmed_single_nights: int
+    confirmed_multi_nights: int
+    pending_nights: int
+    total_nights: int
+
+
+class CollectionMonthlyOut(BaseModel):
+    year: int
+    month: int
+    cutoff_date: _dt.date | None = Field(
+        ..., description="查询时刻的全域收齐日(含当天); 未登记为 null"
+    )
+    items: list[CollectionCityStatOut]
+    totals: CollectionTotalsOut
+
+
 class EntryOut(BaseModel):
     passenger_code: str
     city: str
@@ -92,6 +158,10 @@ class RecomputeResult(BaseModel):
     order_no: str
     action: str
     recomputed_passengers: list[str]
+    cutoff_change: CutoffChangeOut | None = Field(
+        None,
+        description="若本次写入触发收齐日自动回退, 给出回退前后日期与最早变动夜",
+    )
 
 
 class MonthlyStatOut(BaseModel):
